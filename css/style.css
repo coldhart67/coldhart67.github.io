@@ -1,0 +1,224 @@
+/* === Основа === */
+body {
+    background: linear-gradient(135deg, #223331, #1a3245);
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #fdfdfd;
+}
+
+/* === Простая шапка === */
+.simple-header {
+    background: linear-gradient(135deg, #26b9d824, #080e15);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #2d1cc027;
+    box-shadow: 0 2px 12px #118cd33d;
+}
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fdfdfd;
+    text-decoration: none;
+}
+.simple-header .nav-link {
+    color: #ffffff;
+    margin: 0 0.8rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+.simple-header .nav-link:hover {
+    color: #ffffff;  /* акцент Apple */
+}
+
+/* === Герой === */
+.hero {
+    background: linear-gradient(135deg, #1a353aa2, #111d2be0);
+    min-height: 60vh;
+    color: #fafafc;
+}
+.hero h1 {
+    font-size: 2.8rem;
+}
+
+/* === Стеклянные плитки (glass-card) === */
+.glass-card {
+    background: rgba(37, 74, 114, 0.959);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: #ffffff;
+}
+.glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+.glass-card h1, .glass-card h2, .glass-card h3,
+.glass-card h4, .glass-card h5, .glass-card h6,
+.glass-card p, .glass-card strong {
+    color:#f8faf8;
+}
+
+/* === Кнопки (стеклянные) === */
+.glass-btn {
+    background: #0864c533;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: #fcfcfc;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.glass-btn:hover {
+    background: rgb(250, 163, 2);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+.glass-btn.accent {
+    background: rgba(0, 122, 255, 0.2);
+    border-color: rgba(0, 122, 255, 0.4);
+    color: #feffff;
+}
+.glass-btn.accent:hover {
+    background: rgba(0, 122, 255, 0.35);
+    color: #ffffff;
+}
+.glass-btn.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* === Формы и селекты внутри стекла === */
+.glass-card input,
+.glass-card textarea,
+.glass-card select {
+    background: linear-gradient(135deg, #1b444d98, #293c53d2);
+    color: rgb(153, 172, 175);                       
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 10px 15px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+.glass-card select option {
+    background: rgba(5, 36, 70, 0.877);
+    color: rgb(208, 219, 221);
+}
+
+/* === Футер === */
+footer {
+    color: rgb(153, 172, 175);
+    border-top: 1px solid rgba(0,0,0,0.05);
+    background: linear-gradient(135deg, #0e2b31b9, #080e15);
+}
+
+/* === Адаптация отступов для мобильных === */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .glass-card {
+        padding: 20px 15px;
+    }
+}
+/* === Жидкое стекло iOS 26 (только для плиток услуг и «Почему я») === */
+.ios-glass-card {
+    /* Полупрозрачная основа с легким цветным оттенком (задаётся через доп. класс) */
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    position: relative;
+    overflow: hidden;
+    color: #ffffff; /* тёмный текст, так как фон светлый */
+}
+
+/* Блик сверху — обязательный атрибут iOS */
+.ios-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+    border-radius: 28px 28px 0 0;
+    pointer-events: none;
+}
+
+/* При наведении — поднимаем и усиливаем свечение */
+.ios-glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Текст внутри */
+.ios-glass-card h3,
+.ios-glass-card strong {
+    font-weight: 600;
+    color: #ffffff;
+}
+.ios-glass-card p {
+    color: rgb(153, 172, 175);
+}
+
+/* ---------- Цветовые варианты (как в iOS 26) ---------- */
+.ios-glass-card.blue-glass {
+    background: rgba(0, 122, 255, 0.2);
+    border-color: rgba(0, 122, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 122, 255, 0.15);
+}
+.ios-glass-card.blue-glass:hover {
+    box-shadow: 0 20px 40px rgba(0, 122, 255, 0.25);
+}
+
+.ios-glass-card.green-glass {
+    background: rgba(52, 199, 89, 0.2);
+    border-color: rgba(52, 199, 89, 0.3);
+    box-shadow: 0 10px 30px rgba(52, 199, 89, 0.15);
+}
+.ios-glass-card.green-glass:hover {
+    box-shadow: 0 20px 40px rgba(52, 199, 89, 0.25);
+}
+
+.ios-glass-card.purple-glass {
+    background: rgba(175, 82, 222, 0.2);
+    border-color: rgba(175, 82, 222, 0.3);
+    box-shadow: 0 10px 30px rgba(175, 82, 222, 0.15);
+}
+.ios-glass-card.purple-glass:hover {
+    box-shadow: 0 20px 40px rgba(175, 82, 222, 0.25);
+}
+/* Текст под заголовком конфигуратора */
+#configurator p.text-muted {
+    color: rgb(153, 172, 175); /* например, синий */
+}
+#contacts input::placeholder,
+#contacts textarea::placeholder {
+    color: rgb(153, 172, 175);   /* светло-серый (по умолчанию) */
+    opacity: 1;       /* чтобы цвет был точным, а не полупрозрачным */
+}
+/* Цвет текста, который печатает пользователь */
+#contacts input,
+#contacts textarea {
+    color: #020207;   /* тёмно-серый, почти чёрный (по умолчанию) */
+}
+
+/* Если хочешь другой цвет — просто замени HEX */
+/* Примеры:
+   color: #ffffff;   — белый (понадобится тёмный фон поля)
+   color: #333333;   — чуть светлее чёрного
+   color: #0071e3;   — синий
+*/
